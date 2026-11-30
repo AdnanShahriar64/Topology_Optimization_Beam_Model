@@ -6,7 +6,7 @@ Corners = [1  0     0     0;                   % tube ends + corners (lines only
            2  0     0    -1.5;
            3  1.25  0    -1.5;
            4  1.25  0.3   0];
-R    = 0.25;                                   % bend radius
+R    = 0.5;                                   % bend radius
 nArc = 16;                                     % elements per bend
 nStr = 8;                                      % elements per straight segment
 
@@ -30,7 +30,10 @@ g      = [0 0 -9.81];                          % gravity, for the force vector
 nModes = 6;
 
 %% ---------------- Model ----------------
-[Nodes, IEN, Type, Tag, Vref] = Fillet_Corners(Corners, R, nArc, nStr, grpS, grpA);
+% [Nodes, IEN, Type, Tag, Vref] = Fillet_Corners(Corners, R, nArc, nStr, grpS, grpA);
+
+[Nodes, IEN, Type, Tag, Vref, dX] = Discretizer_FilletCorners_and_Geometry_Jacobian(Corners, R, nArc, nStr, grpS, grpA);
+
 [ndof,nel,neq,nnp,LM] = Geometry_Model_Parameters_Preprocessor(Nodes,IEN,Type);
 
 %% ---------------- Element matrices (global axes) ----------------
