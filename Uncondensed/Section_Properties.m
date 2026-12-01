@@ -1,4 +1,4 @@
-function S = Section_Properties(Geometry, grp)
+function S = Section_Properties(grp)
 % Section properties of group grp.
 % Default: circular tube from Outer_Radius and Thickness.
 % Any of A, Ix, Iy, Iz, J, ky, kz given in the group overrides the default.
@@ -6,6 +6,14 @@ function S = Section_Properties(Geometry, grp)
 %
 %   Geometry.Group(g).Outer_Radius, .Thickness   (required)
 %   Geometry.Group(g).ky, .kz, .A, .Ix, .Iy, .Iz, .J, .kflex   (optional)
+
+
+  Geometry.Group(1).Outer_Radius = 0.009525;     % straight tube
+  Geometry.Group(1).Thickness    = 0.0008890;
+
+  Geometry.Group(2).Outer_Radius = 0.009525;     % bend tube
+  Geometry.Group(2).Thickness    = 0.0008890;
+
 
   G  = Geometry.Group(grp);
   r  = G.Outer_Radius;
