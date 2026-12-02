@@ -5,7 +5,8 @@ clc
 Corners0 = [1  0     0     0;                  % start (fixed)
             2  0     0    -1.5;                % corner 1 (free)
             3  1.25  0    -1.5;                % corner 2 (free)
-            4  1.25  0.3   0];                 % end (fixed)
+            4  1.25  0.3   0
+            ];                 % end (fixed)
 freeC = [2 3];                                 % rows of Corners0 the optimizer moves
 
 R      = 0.25;                                 % bend radius
@@ -21,19 +22,41 @@ Mat_Prop.rho   = 8940;
 
 %% ================= Step 1: design variables =================
 % x = coordinates of the free corners, in metres: [x1 y1 z1 x2 y2 z2 ...]'
-x0 = reshape(Corners0(freeC,2:4)', [], 1);
+
+nFree = length(freeC);
+x0 = zeros(3*nFree,1);
+for i = 1:nFree
+    c = freeC(i);
+
+    x0(3*i-2) = Corners0(c,2);
+    x0(3*i-1) = Corners0(c,3);
+    x0(3*i)   = Corners0(c,4);
+end
+
+
+
 n  = numel(x0);
 
 % x -> corners: free rows from x, fixed rows unchanged
 Corners = Corners0;
-Corners(freeC,2:4) = reshape(x0, 3, [])';
+for i = 1:nFree
+    c = freeC(i);
+
+    Corners(c,2) = x0(3*i-2);
+    Corners(c,3) = x0(3*i-1);
+    Corners(c,4) = x0(3*i);
+end
+
+
 
 fprintf('Step 1: %d free corners -> %d design variables\n', numel(freeC), n);
 fprintf('  x0 = %s\n', sprintf('%8.4f', x0));
 
 %% ================= Step 2: forward pass =================
-[lam, Phi, K, M, Nodes, IEN, Type, Vref, LM, dX] = ...
-    Forward_Pass(Corners, R, nArc, nStr, grpS, grpA, Mat_Prop, nModes);
+[lam, Phi, K, M, Nodes, IEN, Type, Vref, LM, dX] =  Forward_Pass(Corners, R, nArc, nStr, grpS, grpA, Mat_Prop, nModes);
+
+
+
 
 lam0 = lam;                                    % reference values for the bound formulation
 beta = 1;
@@ -47,8 +70,21 @@ fprintf('  phi''K phi : %s  (= lambda)\n', sprintf('%10.2f', diag(Phi'*K*Phi)));
 
 %% ================= Step 3: geometry Jacobian dX/dx =================
 % dX is w.r.t. all corners; keep the columns of the free corners
-cols = reshape([3*freeC-2; 3*freeC-1; 3*freeC], 1, []);
+
+cols = zeros(1,3*nFree);
+
+for i = 1:nFree
+    c = freeC(i);
+
+    cols(3*i-2) = 3*c-2;
+    cols(3*i-1) = 3*c-1;
+    cols(3*i)   = 3*c;
+end
+
+
 J    = dX(:,cols);                             % (3*nn) x n,  dX(:) = J dx
+
+
 
 fprintf('\nStep 3: geometry Jacobian, size %d x %d\n', size(J,1), size(J,2));
 
