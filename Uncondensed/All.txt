@@ -1,0 +1,15 @@
+Node	Description	X (mm)	Y (mm)	Z (mm)
+N1	Tube #1 Start	70.92	328.82	70.92
+N2	Tube #1 End / Tube #2 Start	88.88	328.82	88.88
+N3	Elbow #2 Center	88.99	303.28	88.99
+N4	Tube #2 End / Tube #3 Start	106.84	303.42	106.84
+N5	Tube #3 End / Tube #4 Start	106.84	176.42	106.84
+N6	U-Bend #4 Center	113.37	174.24	131.19
+N7	Tube #4 End / Tube #5 Start	119.90	172.06	155.55
+N8	Tube #5 End / Tube #6 Start	132.48	432.90	199.29
+N9	U-Bend #6 Center	138.62	430.90	223.77
+N10	Tube #6 End / Tube #7 Start	144.76	428.91	248.26
+N11	Tube #7 End / Tube #8 Start	144.76	362.22	248.26
+N12	U-Bend #8 Center	144.76	362.22	273.66
+N13	Tube #8 End / Tube #9 Start	144.76	362.22	299.06
+N14	Tube #9 End	144.76	428.09	299.06
