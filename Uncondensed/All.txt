@@ -13,3 +13,9 @@ N11	Tube #7 End / Tube #8 Start	144.76	362.22	248.26
 N12	U-Bend #8 Center	144.76	362.22	273.66
 N13	Tube #8 End / Tube #9 Start	144.76	362.22	299.06
 N14	Tube #9 End	144.76	428.09	299.06
+
+
+Node	Description	X (mm)	Y (mm)	Z (mm)
+CCG	Compressor Center of Gravity	0.00	113.78	0.00
+CTP	Compressor Centerline Top	0.00	293.38	0.00
+CTB	Compressor Centerline Bottom	0.00	-59.71	0.00
