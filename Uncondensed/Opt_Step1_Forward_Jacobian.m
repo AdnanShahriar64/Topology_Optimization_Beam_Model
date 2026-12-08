@@ -80,8 +80,6 @@ for i = 1:nFree
     cols(3*i-1) = 3*c-1;
     cols(3*i)   = 3*c;
 end
-
-
 J    = dX(:,cols);                             % (3*nn) x n,  dX(:) = J dx
 
 
